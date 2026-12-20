@@ -25,7 +25,7 @@ export function HomeExperience({ dishes, packages }: { dishes: CatalogDish[]; pa
     const context = gsap.context(() => {
       gsap.from(".hero-reveal", { yPercent: 115, duration: 1.2, stagger: 0.12, ease: "power4.out", delay: 0.15 });
       gsap.from(".hero-fade", { opacity: 0, y: 22, duration: 0.9, stagger: 0.09, ease: "power3.out", delay: 0.75 });
-      gsap.to(".hero-media", { scale: 1.18, yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero-section", start: "top top", end: "bottom top", scrub: 1 } });
+      gsap.to(".hero-media", { scale: 1.06, ease: "none", scrollTrigger: { trigger: ".hero-section", start: "top top", end: "bottom top", scrub: 1 } });
       gsap.to(".hero-content", { yPercent: 22, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero-section", start: "35% top", end: "bottom top", scrub: 1 } });
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 86%", once: true } });
@@ -45,12 +45,13 @@ export function HomeExperience({ dishes, packages }: { dishes: CatalogDish[]; pa
   const signature = packages.find((pkg) => pkg.slug === "biryani-dawath") ?? packages[0];
   return <div ref={root} className="overflow-clip bg-[#f3f0e7]">
     <section className="hero-section relative flex min-h-[100svh] items-end overflow-hidden bg-[#1d2119] text-white">
-      <div className="hero-media absolute -inset-[8%]"><Image src="https://images.pexels.com/photos/17294714/pexels-photo-17294714.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=2000&h=1400" alt="Al-Hameedi wedding feast with flowers and Hyderabadi dishes" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover" /></div>
+      <div className="hero-media absolute inset-0">
+        <Image src="/assets/hero-feast.jpg" alt="Al-Hameedi Catering banquet spread with Hyderabadi biryani, curries and desserts" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover object-center" />
+      </div>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,14,8,.38)_0%,rgba(10,14,8,.05)_30%,rgba(10,14,8,.82)_100%)]" />
       <div className="hero-grain" />
-      <div className="hero-fade absolute right-[8%] top-[19%] hidden h-32 w-32 items-center justify-center rounded-full border border-white/35 text-center text-[.57rem] font-bold uppercase leading-4 tracking-[.15em] md:flex float-slow"><span>Hyderabadi<br />since 1998<br />· Halal ·</span></div>
+      <div className="hero-fade float-slow absolute right-[8%] top-[19%] hidden h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-[#181b15] bg-[#d9f99d] text-center text-[.68rem] font-extrabold uppercase leading-5 tracking-[.16em] text-[#181b15] shadow-[0_22px_55px_rgba(0,0,0,0.55)] ring-4 ring-white/45 md:flex"><span>Hyderabadi<br />since 1998<br />· Halal ·</span></div>
       <div className="hero-content public-container relative z-10 pb-8 pt-32 md:pb-10">
-        <div className="hero-fade mb-5 flex items-center gap-3"><span className="h-2 w-2 rounded-full bg-[#c9ee65] pulse-soft" /><p className="eyebrow text-white/80">Now booking celebrations across Hyderabad</p></div>
         <h1 className="hero-title font-editorial">
           <span className="mask-line"><span className="hero-reveal">A feast worth</span></span>
           <span className="mask-line"><span className="hero-reveal pl-[8vw] italic text-[#d9f99d]">gathering for.</span></span>

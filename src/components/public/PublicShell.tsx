@@ -10,10 +10,10 @@ const links = [
   ["/", "Home"], ["/menu", "Dish Gallery"], ["/packages", "Packages"], ["/create-menu", "Create Menu"], ["/enquiry", "Enquiry"],
 ] as const;
 
-function Brand() {
-  return <Link href="/" className="group flex items-center gap-3" aria-label="Al-Hameedi Caterings home">
+function Brand({ className = "" }: { className?: string }) {
+  return <Link href="/" className={`group flex items-center gap-3 ${className}`} aria-label="Al-Hameedi Caterings home">
     <span className="grid h-10 w-10 place-items-center rounded-full border border-current font-editorial text-xl italic">A</span>
-    <span className="leading-none"><span className="block font-editorial text-[1.28rem] tracking-tight">Al-Hameedi</span><span className="mt-1 block text-[.53rem] font-bold uppercase tracking-[.29em] opacity-70">Caterings · Hyderabad</span></span>
+    <span className="leading-none"><span className="block font-editorial text-[1.32rem] tracking-tight">Al-Hameedi</span><span className="mt-1 block text-[.56rem] font-bold uppercase tracking-[.26em] opacity-85">Caterings · Hyderabad</span></span>
   </Link>;
 }
 
@@ -37,14 +37,15 @@ export function PublicShell({ children }: { children: ReactNode }) {
   const dark = pathname === "/" && !scrolled && !open;
   return <>
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${dark ? "bg-transparent text-white" : "bg-[#f3f0e7e8] text-[#181b15] shadow-[0_1px_0_#181b1514] backdrop-blur-xl"}`}>
-      <div className="public-container flex h-[5.4rem] items-center justify-between gap-4">
-        <Brand />
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+3rem)] bg-[linear-gradient(180deg,rgba(12,16,10,0.72)_0%,rgba(12,16,10,0.46)_38%,rgba(12,16,10,0.16)_70%,rgba(12,16,10,0)_100%)] backdrop-blur-xl backdrop-saturate-150 [-webkit-mask-image:linear-gradient(180deg,#000_0%,#000_48%,transparent_100%)] [mask-image:linear-gradient(180deg,#000_0%,#000_48%,transparent_100%)] transition-opacity duration-500 ${dark ? "opacity-100" : "opacity-0"}`} />
+      <div className="public-container relative flex h-[5.4rem] items-center justify-between gap-4">
+        <Brand className={dark ? "drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]" : ""} />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-          {links.map(([href, label]) => <Link key={href} href={href} className={`relative py-2 text-[.7rem] font-bold uppercase tracking-[.11em] transition-opacity hover:opacity-60 ${pathname === href ? "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current" : ""}`}>{label}</Link>)}
+          {links.map(([href, label]) => <Link key={href} href={href} className={`relative py-2 text-[.78rem] font-extrabold uppercase leading-none tracking-[.11em] transition-colors ${dark ? "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] hover:text-[#d9f99d]" : "text-[#181b15] hover:text-[#5f7a3b]"} ${pathname === href ? "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-current" : ""}`}>{label}</Link>)}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/staff/login" className={`hidden min-h-11 items-center gap-2 rounded-full border px-5 text-[.68rem] font-bold uppercase tracking-[.1em] sm:flex ${dark ? "border-white/40 hover:bg-white hover:text-black" : "border-[#181b1533] hover:bg-[#181b15] hover:text-white"}`}>Staff Portal <ArrowUpRight size={14} /></Link>
-          <button onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-full border border-current lg:hidden" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+          <Link href="/staff/login" className={`hidden min-h-11 items-center gap-2 rounded-full border px-5 text-[.75rem] font-extrabold uppercase tracking-[.1em] transition-all duration-300 sm:flex ${dark ? "border-white/50 bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-md hover:border-white hover:bg-white hover:text-[#181b15]" : "border-[#181b1533] hover:bg-[#181b15] hover:text-white"}`}>Staff Portal <ArrowUpRight size={15} /></Link>
+          <button onClick={() => setOpen(!open)} className={`grid h-11 w-11 place-items-center rounded-full border transition-all duration-300 lg:hidden ${dark ? "border-white/50 bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-md" : "border-[#181b1526] bg-white/40 hover:bg-white"}`} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X size={21} /> : <Menu size={21} />}</button>
         </div>
       </div>
       <div className={`overflow-hidden bg-[#181b15] text-white transition-all duration-500 lg:hidden ${open ? "max-h-[34rem] opacity-100" : "max-h-0 opacity-0"}`}>
