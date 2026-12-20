@@ -39,6 +39,8 @@ yarn-error.log*
 opencode.json
 opencode.jsonc
 AGENTS.md
+/.vercel/
+/certs/
 .DS_Store
 Thumbs.db
 .idea/

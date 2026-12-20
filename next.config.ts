@@ -22,6 +22,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
+  // Keep native/binary packages outside the server bundle and trace the ffmpeg
+  // executable into the staff upload function so video conversion also works
+  // in serverless production deployments.
+  serverExternalPackages: ["sharp", "ffmpeg-static"],
+  outputFileTracingIncludes: {
+    "/api/staff/upload": ["./node_modules/ffmpeg-static/ffmpeg"],
+  },
   // The floating dev tools indicator overlaps the fixed mobile staff dock and
   // is not part of the product UI (runtime errors still surface via the app's
   // own error boundaries, reporter and server logs).

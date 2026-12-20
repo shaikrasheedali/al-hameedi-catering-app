@@ -1,0 +1,27 @@
+# Local secrets and tooling - never upload to Vercel
+.env
+.env.*
+!.env.example
+opencode.json
+opencode.jsonc
+AGENTS.md
+.vercel
+certs
+logs
+*.log
+
+# Build/test artifacts
+.next
+coverage
+screenshots
+test-results
+playwright-report
+tests/.tmp
+tests/reports
+*.tsbuildinfo
+next-env.d.ts
+
+# Runtime uploads and private server data
+public/uploads
+public/assets/uploads
+private
