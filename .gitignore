@@ -1,0 +1,46 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output and generated type files
+/.next/
+/out/
+/build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Test and coverage artifacts
+/coverage/
+/screenshots/
+/test-results/
+/playwright-report/
+/tests/.tmp/
+/tests/reports/
+
+# Runtime uploads and private server data
+/public/uploads/
+/public/assets/uploads/
+/private/
+
+# Local tooling / editor / OS files
+.opencode/
+opencode.json
+opencode.jsonc
+AGENTS.md
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
